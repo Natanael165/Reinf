@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 1 – Alinhamento DP x Fiscal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .dp {
+    border-left: 6px solid #1f4fd8;
+  }
+  .fiscal {
+    border-left: 6px solid #ff9800;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 1 – Por que DP e Fiscal precisam estar alinhados</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>quem faz o quê</strong>, <strong>onde nascem os valores</strong>
+    e <strong>por que qualquer erro se espalha</strong> pelos sistemas do governo.
+  </p>
+</div>
+
+<div class="section dp">
+  <h2>👩‍💼 O papel do Departamento Pessoal (DP)</h2>
+  <p>
+    O DP é responsável por <strong>criar os valores</strong> que o governo vai cobrar.
+  </p>
+
+  <ul>
+    <li>Calcula salários</li>
+    <li>Calcula INSS do empregado</li>
+    <li>Calcula INSS da empresa</li>
+    <li>Calcula IRRF da folha</li>
+    <li>Fecha a folha de pagamento</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Funcionária Maria<br>
+    Salário bruto: R$ 2.500,00<br>
+    INSS empregado: R$ 225,00<br>
+    IRRF: R$ 27,00<br><br>
+    👉 Esses valores NASCEM no DP.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>📊 O papel do Fiscal / Contábil</h2>
+  <p>
+    O Fiscal é responsável por <strong>declarar os valores</strong> ao governo
+    e <strong>gerar os impostos</strong>.
+  </p>
+
+  <ul>
+    <li>Preenche a EFD-Reinf</li>
+    <li>Declara IRRF da folha</li>
+    <li>Declara IRRF de pró-labore</li>
+    <li>Declara retenções de serviços</li>
+    <li>Fecha a DCTFWeb</li>
+    <li>Gera os DARFs</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    IRRF da Maria informado na EFD-Reinf: R$ 27,00<br>
+    👉 O Fiscal NÃO recalcula, ele declara o valor do DP.
+  </div>
+</div>
+
+<div class="section">
+  <h2>🔗 Como os sistemas se conectam</h2>
+  <ul>
+    <li>DP envia a folha → <strong>eSocial</strong></li>
+    <li>Fiscal envia retenções → <strong>EFD-Reinf</strong></li>
+    <li>O governo soma tudo → <strong>DCTFWeb</strong></li>
+  </ul>
+
+  <div class="alert">
+    📌 Se o DP enviar R$ 27,00 de IRRF<br>
+    📌 O Fiscal DEVE informar R$ 27,00 na Reinf
+  </div>
+</div>
+
+<div class="danger">
+  <strong>🚨 O que acontece se não houver alinhamento?</strong><br><br>
+  DP calcula IRRF = R$ 27,00<br>
+  Fiscal informa IRRF = R$ 40,00<br><br>
+  ❌ DCTFWeb gera imposto errado<br>
+  ❌ Receita identifica divergência<br>
+  ❌ Multa e retrabalho
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão do Módulo 1</h2>
+  <p>
+    <strong>DP e Fiscal não são áreas separadas.</strong><br>
+    Eles fazem partes diferentes do <strong>mesmo processo</strong>.
+  </p>
+
+  <ul>
+    <li>DP cria os números</li>
+    <li>Fiscal declara os números</li>
+    <li>O governo cruza tudo automaticamente</li>
+  </ul>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 2 – Folha de Pagamento e Retenções</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .retencao {
+    border-left: 6px solid #1f4fd8;
+  }
+  .empresa {
+    border-left: 6px solid #ff9800;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #e3f2fd;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 2 – Folha de Pagamento e Retenções</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>quais retenções existem na folha</strong>,
+    <strong>quem paga</strong> e <strong>quando elas nascem</strong>.
+  </p>
+</div>
+
+<div class="section retencao">
+  <h2>1️⃣ INSS do Empregado (RETENÇÃO)</h2>
+  <p>
+    É o desconto feito diretamente no salário do funcionário.
+  </p>
+
+  <ul>
+    <li>Quem paga: <strong>Funcionário</strong></li>
+    <li>Quem calcula: <strong>DP</strong></li>
+    <li>Onde informa: <strong>eSocial</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Salário bruto: R$ 3.000,00<br>
+    INSS empregado: R$ 270,00<br><br>
+    👉 Desconto aparece no holerite.
+  </div>
+</div>
+
+<div class="section empresa">
+  <h2>2️⃣ INSS Patronal (CUSTO DA EMPRESA)</h2>
+  <p>
+    É o valor que a empresa paga além do salário.
+  </p>
+
+  <ul>
+    <li>Quem paga: <strong>Empresa</strong></li>
+    <li>Quem calcula: <strong>DP</strong></li>
+    <li>Onde informa: <strong>eSocial</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Salário bruto: R$ 3.000,00<br>
+    INSS patronal (20%): R$ 600,00<br><br>
+    👉 Não aparece no holerite.
+  </div>
+</div>
+
+<div class="section retencao">
+  <h2>3️⃣ IRRF sobre Salário (RETENÇÃO)</h2>
+  <p>
+    Imposto de renda retido do funcionário quando ultrapassa a faixa de isenção.
+  </p>
+
+  <ul>
+    <li>Quem paga: <strong>Funcionário</strong></li>
+    <li>Quem calcula: <strong>DP</strong></li>
+    <li>Quem declara: <strong>Fiscal (EFD-Reinf)</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Salário bruto: R$ 3.000,00<br>
+    Base do IR: R$ 2.730,00<br>
+    IRRF: R$ 65,00<br><br>
+    👉 Calculado na folha, declarado na Reinf.
+  </div>
+
+  <div class="alert">
+    ⚠️ Ponto crítico:<br>
+    O valor do IRRF da folha NÃO vai sozinho para a Receita.<br>
+    Ele precisa ser declarado pelo Fiscal na EFD-Reinf.
+  </div>
+</div>
+
+<div class="section retencao">
+  <h2>4️⃣ FGTS (NÃO É RETENÇÃO FISCAL)</h2>
+  <p>
+    O FGTS não é imposto, mas faz parte do fechamento da folha.
+  </p>
+
+  <ul>
+    <li>Quem paga: <strong>Empresa</strong></li>
+    <li>Quem deposita: <strong>Empresa</strong></li>
+    <li>Onde informa: <strong>eSocial / FGTS Digital</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Salário bruto: R$ 3.000,00<br>
+    FGTS (8%): R$ 240,00
+  </div>
+</div>
+
+<div class="section">
+  <h2>🧮 Resumo das Retenções na Folha</h2>
+
+  <table>
+    <tr>
+      <th>Encargo</th>
+      <th>Quem paga</th>
+      <th>Quem calcula</th>
+      <th>Onde informa</th>
+    </tr>
+    <tr>
+      <td>INSS empregado</td>
+      <td>Funcionário</td>
+      <td>DP</td>
+      <td>eSocial</td>
+    </tr>
+    <tr>
+      <td>INSS patronal</td>
+      <td>Empresa</td>
+      <td>DP</td>
+      <td>eSocial</td>
+    </tr>
+    <tr>
+      <td>IRRF salário</td>
+      <td>Funcionário</td>
+      <td>DP</td>
+      <td>EFD-Reinf</td>
+    </tr>
+    <tr>
+      <td>FGTS</td>
+      <td>Empresa</td>
+      <td>DP</td>
+      <td>FGTS Digital</td>
+    </tr>
+  </table>
+</div>
+
+<div class="danger">
+  <strong>🚨 Erro comum:</strong><br><br>
+  DP calcula IRRF corretamente<br>
+  Fiscal esquece de declarar na Reinf<br><br>
+  ❌ DCTFWeb não gera DARF<br>
+  ❌ Empresa fica irregular
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão do Módulo 2</h2>
+  <ul>
+    <li>As retenções nascem na folha</li>
+    <li>DP é responsável pelo cálculo</li>
+    <li>Fiscal depende desses valores</li>
+    <li>IRRF da folha exige atenção máxima</li>
+  </ul>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 3 – eSocial na Prática</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .dp {
+    border-left: 6px solid #1f4fd8;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #e3f2fd;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 3 – eSocial na Prática</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>o papel do eSocial</strong>,
+    <strong>quais eventos o DP envia</strong>,
+    <strong>quando enviar</strong> e
+    <strong>por que o Fiscal depende dessas informações</strong>.
+  </p>
+</div>
+
+<div class="section dp">
+  <h2>📡 O que é o eSocial?</h2>
+  <p>
+    O eSocial é o sistema que recebe <strong>todas as informações trabalhistas
+    e previdenciárias</strong> da empresa.
+  </p>
+
+  <ul>
+    <li>Dados de empregados</li>
+    <li>Remunerações</li>
+    <li>Descontos de INSS</li>
+    <li>INSS da empresa</li>
+  </ul>
+
+  <div class="alert">
+    📌 O eSocial <strong>NÃO recebe IRRF da folha para pagamento</strong>.<br>
+    Ele recebe os dados da remuneração, mas o IRRF é declarado na EFD-Reinf.
+  </div>
+</div>
+
+<div class="section dp">
+  <h2>1️⃣ Eventos iniciais (uma única vez)</h2>
+  <ul>
+    <li>S-1000 – Informações do empregador</li>
+    <li>S-1005 – Estabelecimentos</li>
+    <li>S-1010 – Rubricas da folha</li>
+    <li>S-1020 – Lotações tributárias</li>
+  </ul>
+
+  <div class="example">
+    👉 Sem esses eventos, nenhum outro evento é aceito.
+  </div>
+</div>
+
+<div class="section dp">
+  <h2>2️⃣ Eventos não periódicos</h2>
+  <p>
+    São enviados conforme o fato acontece.
+  </p>
+
+  <ul>
+    <li>S-2200 – Admissão</li>
+    <li>S-2300 – Trabalhador sem vínculo</li>
+    <li>S-2206 – Alteração contratual</li>
+    <li>S-2299 – Rescisão</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Funcionário admitido dia 05<br>
+    👉 Evento S-2200 deve ser enviado antes do início do trabalho.
+  </div>
+</div>
+
+<div class="section dp">
+  <h2>3️⃣ Eventos periódicos (FOLHA)</h2>
+  <p>
+    São enviados mensalmente após o fechamento da folha.
+  </p>
+
+  <ul>
+    <li>S-1200 – Remuneração</li>
+    <li>S-1210 – Pagamentos</li>
+    <li>S-2299 – Rescisão (quando houver)</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Salário bruto: R$ 3.000,00<br>
+    INSS empregado: R$ 270,00<br>
+    INSS patronal: R$ 600,00<br><br>
+    👉 Esses valores vão para o eSocial.
+  </div>
+</div>
+
+<div class="section">
+  <h2>🧩 O que o eSocial entrega para o Fiscal</h2>
+  <ul>
+    <li>Total de remunerações</li>
+    <li>INSS dos empregados</li>
+    <li>INSS patronal</li>
+    <li>Base para a DCTFWeb</li>
+  </ul>
+
+  <div class="alert">
+    📌 O Fiscal usa o eSocial como base.<br>
+    Se o eSocial estiver errado, a DCTFWeb ficará errada.
+  </div>
+</div>
+
+<div class="section">
+  <h2>⏰ Quando o eSocial deve estar fechado?</h2>
+  <ul>
+    <li>Após o fechamento da folha</li>
+    <li>Antes do envio da EFD-Reinf</li>
+    <li>Antes da DCTFWeb</li>
+  </ul>
+
+  <div class="example">
+    📆 Prática comum:<br>
+    Fechar eSocial até dia 10<br>
+    Fiscal trabalha tranquilo até dia 15
+  </div>
+</div>
+
+<div class="danger">
+  <strong>🚨 Erros comuns no eSocial:</strong><br><br>
+  ❌ Folha reaberta após envio<br>
+  ❌ Diferença de INSS<br>
+  ❌ Eventos em atraso<br><br>
+  👉 Tudo isso afeta a DCTFWeb.
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão do Módulo 3</h2>
+  <ul>
+    <li>eSocial é responsabilidade do DP</li>
+    <li>É a base previdenciária do governo</li>
+    <li>Fiscal depende desses dados</li>
+    <li>Folha errada = eSocial errado</li>
+  </ul>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 4 – EFD-Reinf na Prática</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .fiscal {
+    border-left: 6px solid #ff9800;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #fff3e0;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 4 – EFD-Reinf na Prática</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>o que é declarado na EFD-Reinf</strong>,
+    <strong>quando declarar</strong> e
+    <strong>por que ela precisa bater com a folha</strong>.
+  </p>
+</div>
+
+<div class="section fiscal">
+  <h2>📑 O que é a EFD-Reinf?</h2>
+  <p>
+    A EFD-Reinf é o sistema onde o Fiscal declara
+    <strong>retenções e rendimentos</strong> que
+    <strong>não são fechados no eSocial</strong>.
+  </p>
+
+  <ul>
+    <li>IRRF da folha</li>
+    <li>IRRF de pró-labore</li>
+    <li>Serviços tomados e prestados</li>
+    <li>Aluguéis</li>
+  </ul>
+
+  <div class="alert">
+    📌 Desde 2024, a EFD-Reinf <strong>substitui a DIRF</strong>.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>1️⃣ IRRF da Folha de Pagamento</h2>
+  <p>
+    O IRRF calculado pelo DP <strong>é declarado aqui</strong>.
+  </p>
+
+  <ul>
+    <li>Quem calcula: <strong>DP</strong></li>
+    <li>Quem declara: <strong>Fiscal</strong></li>
+    <li>Sistema: <strong>EFD-Reinf</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    IRRF da folha (eSocial): R$ 300,00<br>
+    IRRF informado na Reinf: R$ 300,00<br><br>
+    👉 Os valores devem ser idênticos.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>2️⃣ Pró-labore dos Sócios</h2>
+  <p>
+    O pró-labore também gera retenções.
+  </p>
+
+  <ul>
+    <li>INSS → eSocial</li>
+    <li>IRRF → EFD-Reinf</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Pró-labore: R$ 2.500,00<br>
+    INSS: R$ 275,00<br>
+    IRRF: R$ 112,50<br><br>
+    👉 IRRF informado na Reinf.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>3️⃣ Serviços Tomados (PJ)</h2>
+  <p>
+    Serviços de terceiros podem ter retenções.
+  </p>
+
+  <ul>
+    <li>INSS retido</li>
+    <li>IRRF</li>
+    <li>PIS / COFINS / CSLL</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Nota de serviço: R$ 10.000,00<br>
+    INSS retido: R$ 1.100,00<br>
+    IRRF: R$ 150,00<br>
+    👉 Informado na Reinf no mês da nota.
+  </div>
+</div>
+
+<div class="section">
+  <h2>⏰ Quando enviar a EFD-Reinf?</h2>
+  <ul>
+    <li>Mensalmente</li>
+    <li>Após o fechamento do eSocial</li>
+    <li>Prazo: <strong>até dia 15 do mês seguinte</strong></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🧮 O que a Reinf entrega para a DCTFWeb</h2>
+  <ul>
+    <li>IRRF total</li>
+    <li>INSS retido de terceiros</li>
+    <li>Base para geração dos DARFs</li>
+  </ul>
+
+  <div class="alert">
+    📌 A Reinf é a ponte entre a folha e o imposto.
+  </div>
+</div>
+
+<div class="danger">
+  <strong>🚨 Erros comuns na EFD-Reinf:</strong><br><br>
+  ❌ IRRF diferente da folha<br>
+  ❌ Pró-labore esquecido<br>
+  ❌ Serviço não declarado<br><br>
+  👉 Resultado: DCTFWeb errada e multa.
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão do Módulo 4</h2>
+  <ul>
+    <li>EFD-Reinf é responsabilidade do Fiscal</li>
+    <li>IRRF da folha nasce no DP</li>
+    <li>Valores devem bater com o eSocial</li>
+    <li>Reinf errada = imposto errado</li>
+  </ul>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 4 – EFD-Reinf na Prática</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .fiscal {
+    border-left: 6px solid #ff9800;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #fff3e0;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 4 – EFD-Reinf na Prática</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>o que é declarado na EFD-Reinf</strong>,
+    <strong>quando declarar</strong> e
+    <strong>por que ela precisa bater com a folha</strong>.
+  </p>
+</div>
+
+<div class="section fiscal">
+  <h2>📑 O que é a EFD-Reinf?</h2>
+  <p>
+    A EFD-Reinf é o sistema onde o Fiscal declara
+    <strong>retenções e rendimentos</strong> que
+    <strong>não são fechados no eSocial</strong>.
+  </p>
+
+  <ul>
+    <li>IRRF da folha</li>
+    <li>IRRF de pró-labore</li>
+    <li>Serviços tomados e prestados</li>
+    <li>Aluguéis</li>
+  </ul>
+
+  <div class="alert">
+    📌 Desde 2024, a EFD-Reinf <strong>substitui a DIRF</strong>.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>1️⃣ IRRF da Folha de Pagamento</h2>
+  <p>
+    O IRRF calculado pelo DP <strong>é declarado aqui</strong>.
+  </p>
+
+  <ul>
+    <li>Quem calcula: <strong>DP</strong></li>
+    <li>Quem declara: <strong>Fiscal</strong></li>
+    <li>Sistema: <strong>EFD-Reinf</strong></li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    IRRF da folha (eSocial): R$ 300,00<br>
+    IRRF informado na Reinf: R$ 300,00<br><br>
+    👉 Os valores devem ser idênticos.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>2️⃣ Pró-labore dos Sócios</h2>
+  <p>
+    O pró-labore também gera retenções.
+  </p>
+
+  <ul>
+    <li>INSS → eSocial</li>
+    <li>IRRF → EFD-Reinf</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Pró-labore: R$ 2.500,00<br>
+    INSS: R$ 275,00<br>
+    IRRF: R$ 112,50<br><br>
+    👉 IRRF informado na Reinf.
+  </div>
+</div>
+
+<div class="section fiscal">
+  <h2>3️⃣ Serviços Tomados (PJ)</h2>
+  <p>
+    Serviços de terceiros podem ter retenções.
+  </p>
+
+  <ul>
+    <li>INSS retido</li>
+    <li>IRRF</li>
+    <li>PIS / COFINS / CSLL</li>
+  </ul>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    Nota de serviço: R$ 10.000,00<br>
+    INSS retido: R$ 1.100,00<br>
+    IRRF: R$ 150,00<br>
+    👉 Informado na Reinf no mês da nota.
+  </div>
+</div>
+
+<div class="section">
+  <h2>⏰ Quando enviar a EFD-Reinf?</h2>
+  <ul>
+    <li>Mensalmente</li>
+    <li>Após o fechamento do eSocial</li>
+    <li>Prazo: <strong>até dia 15 do mês seguinte</strong></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>🧮 O que a Reinf entrega para a DCTFWeb</h2>
+  <ul>
+    <li>IRRF total</li>
+    <li>INSS retido de terceiros</li>
+    <li>Base para geração dos DARFs</li>
+  </ul>
+
+  <div class="alert">
+    📌 A Reinf é a ponte entre a folha e o imposto.
+  </div>
+</div>
+
+<div class="danger">
+  <strong>🚨 Erros comuns na EFD-Reinf:</strong><br><br>
+  ❌ IRRF diferente da folha<br>
+  ❌ Pró-labore esquecido<br>
+  ❌ Serviço não declarado<br><br>
+  👉 Resultado: DCTFWeb errada e multa.
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão do Módulo 4</h2>
+  <ul>
+    <li>EFD-Reinf é responsabilidade do Fiscal</li>
+    <li>IRRF da folha nasce no DP</li>
+    <li>Valores devem bater com o eSocial</li>
+    <li>Reinf errada = imposto errado</li>
+  </ul>
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 5 – DCTFWeb e Impostos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .imposto {
+    border-left: 6px solid #9c27b0;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #f3e5f5;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 5 – DCTFWeb, Impostos e Multas</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>como o governo soma tudo</strong>,
+    <strong>como surgem os DARFs</strong> e
+    <strong>o que gera multa</strong>.
+  </p>
+</div>
+
+<div class="section imposto">
+  <h2>🧩 O que é a DCTFWeb?</h2>
+  <p>
+    A DCTFWeb é a declaração que <strong>consolida automaticamente</strong>
+    os dados do:
+  </p>
+
+  <ul>
+    <li>eSocial</li>
+    <li>EFD-Reinf</li>
+  </ul>
+
+  <div class="alert">
+    📌 A DCTFWeb NÃO aceita digitação manual de valores.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>1️⃣ Como os valores chegam na DCTFWeb</h2>
+
+  <table>
+    <tr>
+      <th>Origem</th>
+      <th>O que traz</th>
+    </tr>
+    <tr>
+      <td>eSocial</td>
+      <td>INSS empregado + INSS patronal</td>
+    </tr>
+    <tr>
+      <td>EFD-Reinf</td>
+      <td>IRRF + INSS retido + outros</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    INSS (eSocial): R$ 1.800,00<br>
+    IRRF (Reinf): R$ 450,00<br><br>
+    👉 DCTFWeb soma automaticamente.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>2️⃣ Geração dos DARFs</h2>
+  <p>
+    Após o fechamento da DCTFWeb:
+  </p>
+
+  <ul>
+    <li>Gera DARF de INSS</li>
+    <li>Gera DARF de IRRF</li>
+  </ul>
+
+  <div class="example">
+    <strong>💰 Exemplo:</strong><br><br>
+    DARF INSS: R$ 1.800,00<br>
+    DARF IRRF: R$ 450,00
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>⏰ Prazos de Pagamento</h2>
+  <ul>
+    <li>INSS: até dia 20 do mês seguinte</li>
+    <li>IRRF: até dia 20 do mês seguinte</li>
+  </ul>
+
+  <div class="alert">
+    📌 Se cair em fim de semana, antecipa.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>3️⃣ O que gera multa automaticamente</h2>
+
+  <ul>
+    <li>Não enviar eSocial</li>
+    <li>Não enviar EFD-Reinf</li>
+    <li>Enviar valores divergentes</li>
+    <li>Não pagar o DARF</li>
+  </ul>
+
+  <div class="danger">
+    ❌ Multa por atraso<br>
+    ❌ Juros<br>
+    ❌ DCTFWeb em malha
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>4️⃣ Conferência antes de fechar (REGRA DE OURO)</h2>
+  <ul>
+    <li>Conferir total da folha</li>
+    <li>Conferir IRRF da folha x Reinf</li>
+    <li>Conferir INSS</li>
+    <li>Conferir pró-labore</li>
+  </ul>
+
+  <div class="example">
+    👉 Essa conferência evita 90% das multas.
+  </div>
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão Final do Treinamento</h2>
+  <ul>
+    <li>DP cria os valores</li>
+    <li>Fiscal declara os valores</li>
+    <li>DCTFWeb gera os impostos</li>
+    <li>Erro em qualquer etapa vira multa</li>
+  </ul>
+</div>
+
+<div class="alert">
+  <strong>📌 REGRA FINAL:</strong><br>
+  Antes de pagar qualquer DARF, confira DP × eSocial × Reinf × DCTFWeb.
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Módulo 5 – DCTFWeb e Impostos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+  }
+  h1 {
+    color: #1f4fd8;
+  }
+  h2 {
+    color: #0b8043;
+    margin-top: 30px;
+  }
+  .section {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+  }
+  .imposto {
+    border-left: 6px solid #9c27b0;
+  }
+  .example {
+    background: #eef3ff;
+    border-left: 6px solid #4caf50;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .alert {
+    background: #fff3cd;
+    border-left: 6px solid #ffc107;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  .danger {
+    background: #fdecea;
+    border-left: 6px solid #e53935;
+    padding: 15px;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+  }
+  table th {
+    background: #f3e5f5;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📘 MÓDULO 5 – DCTFWeb, Impostos e Multas</h1>
+
+<div class="section">
+  <h2>🎯 Objetivo do Módulo</h2>
+  <p>
+    Entender <strong>como o governo soma tudo</strong>,
+    <strong>como surgem os DARFs</strong> e
+    <strong>o que gera multa</strong>.
+  </p>
+</div>
+
+<div class="section imposto">
+  <h2>🧩 O que é a DCTFWeb?</h2>
+  <p>
+    A DCTFWeb é a declaração que <strong>consolida automaticamente</strong>
+    os dados do:
+  </p>
+
+  <ul>
+    <li>eSocial</li>
+    <li>EFD-Reinf</li>
+  </ul>
+
+  <div class="alert">
+    📌 A DCTFWeb NÃO aceita digitação manual de valores.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>1️⃣ Como os valores chegam na DCTFWeb</h2>
+
+  <table>
+    <tr>
+      <th>Origem</th>
+      <th>O que traz</th>
+    </tr>
+    <tr>
+      <td>eSocial</td>
+      <td>INSS empregado + INSS patronal</td>
+    </tr>
+    <tr>
+      <td>EFD-Reinf</td>
+      <td>IRRF + INSS retido + outros</td>
+    </tr>
+  </table>
+
+  <div class="example">
+    <strong>🧾 Exemplo prático:</strong><br><br>
+    INSS (eSocial): R$ 1.800,00<br>
+    IRRF (Reinf): R$ 450,00<br><br>
+    👉 DCTFWeb soma automaticamente.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>2️⃣ Geração dos DARFs</h2>
+  <p>
+    Após o fechamento da DCTFWeb:
+  </p>
+
+  <ul>
+    <li>Gera DARF de INSS</li>
+    <li>Gera DARF de IRRF</li>
+  </ul>
+
+  <div class="example">
+    <strong>💰 Exemplo:</strong><br><br>
+    DARF INSS: R$ 1.800,00<br>
+    DARF IRRF: R$ 450,00
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>⏰ Prazos de Pagamento</h2>
+  <ul>
+    <li>INSS: até dia 20 do mês seguinte</li>
+    <li>IRRF: até dia 20 do mês seguinte</li>
+  </ul>
+
+  <div class="alert">
+    📌 Se cair em fim de semana, antecipa.
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>3️⃣ O que gera multa automaticamente</h2>
+
+  <ul>
+    <li>Não enviar eSocial</li>
+    <li>Não enviar EFD-Reinf</li>
+    <li>Enviar valores divergentes</li>
+    <li>Não pagar o DARF</li>
+  </ul>
+
+  <div class="danger">
+    ❌ Multa por atraso<br>
+    ❌ Juros<br>
+    ❌ DCTFWeb em malha
+  </div>
+</div>
+
+<div class="section imposto">
+  <h2>4️⃣ Conferência antes de fechar (REGRA DE OURO)</h2>
+  <ul>
+    <li>Conferir total da folha</li>
+    <li>Conferir IRRF da folha x Reinf</li>
+    <li>Conferir INSS</li>
+    <li>Conferir pró-labore</li>
+  </ul>
+
+  <div class="example">
+    👉 Essa conferência evita 90% das multas.
+  </div>
+</div>
+
+<div class="section">
+  <h2>✅ Conclusão Final do Treinamento</h2>
+  <ul>
+    <li>DP cria os valores</li>
+    <li>Fiscal declara os valores</li>
+    <li>DCTFWeb gera os impostos</li>
+    <li>Erro em qualquer etapa vira multa</li>
+  </ul>
+</div>
+
+<div class="alert">
+  <strong>📌 REGRA FINAL:</strong><br>
+  Antes de pagar qualquer DARF, confira DP × eSocial × Reinf × DCTFWeb.
+</div>
+
+</body>
+</html>
